@@ -13,15 +13,20 @@ collection = client.get_or_create_collection(
     name="learning_memory"
 )
 
-def add_learning(text, topic="general", source="self"):
+def add_learning(text, topic, extra_metadata=None, reminder=None):
+    metadata = {
+        "topic": topic
+    }
+
+    if extra_metadata:
+        metadata.update(extra_metadata)
+
+    if reminder:
+        metadata["reminder"] = reminder
+
     collection.add(
         documents=[text],
-        embeddings=[embed(text)],   # 👈 MANUAL embedding
-        metadatas=[{
-            "date": str(date.today()),
-            "topic": topic,
-            "source": source
-        }],
+        metadatas=[metadata],
         ids=[str(uuid.uuid4())]
     )
    
